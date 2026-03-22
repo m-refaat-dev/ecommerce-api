@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    container_name: ecommerce_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 150550
+      POSTGRES_DB: e-commerce
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+    container_name: ecommerce_app
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:150550@localhost:5432/e-commerce
+    volumes:
+      - .:/app
